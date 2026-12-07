@@ -7,8 +7,8 @@ plugins {
 
 
 
-group 'com.example'
-version 'Version_2.0'
+group = 'com.example'
+version = 'Version_2.0'
 
 
 
