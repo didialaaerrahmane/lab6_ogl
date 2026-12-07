@@ -6,23 +6,25 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
-import java.util.*;
 
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
 public class MatrixSteps {
     double det ;
     Matrix transposeMatrix ;
+    Matrix cofactorMatrix ;
+    Matrix inverseMatrix ;
     Matrix mat;
 
     @Given("I have A Matrix")
     public void iHaveAMatrix() {
         mat=new Matrix();
     }
+
+    // Determinant
 
     @When("I compute determinant of")
     public void iComputeDeterminantOf(DataTable table) throws NoSquareException {
@@ -43,8 +45,9 @@ public class MatrixSteps {
     @Then("The result of determinant is {double}")
     public void iFindAsDeterminantResult(double arg0) {
         Assert.assertEquals(arg0,det,0);
-
     }
+
+    // Transpose
 
     @When("I compute transpose of")
     public void iComputeTransposeOf(DataTable table) throws NoSquareException {
@@ -76,11 +79,71 @@ public class MatrixSteps {
         Matrix result = new Matrix() ;
         result.setData(data);
         assertEquals(result,transposeMatrix);
-
-
     }
 
+    // Cofactor
 
+    @When("I compute cofactor of")
+    public void iComputeCofactorOf(DataTable table) throws NoSquareException {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        mat.setData(data);
+        cofactorMatrix = MatrixMathematics.cofactor(mat);
+    }
+
+    @Then("The result of cofactor is")
+    public void iFindAsCofactoreResult(DataTable table) {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        Matrix result = new Matrix() ;
+        result.setData(data);
+        assertEquals(result,cofactorMatrix);
+    }
+
+    // Inverse
+
+    @When("I compute inverse of")
+    public void iComputeInverseOf(DataTable table) throws NoSquareException {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        mat.setData(data);
+        inverseMatrix = MatrixMathematics.inverse(mat);
+    }
+
+    @Then("The result of inverse is")
+    public void iFindAsInverseResult(DataTable table) {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        Matrix result = new Matrix() ;
+        result.setData(data);
+        assertEquals(result,inverseMatrix);
+    }
 }
-
-
